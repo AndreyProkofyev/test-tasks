@@ -1,0 +1,47 @@
+# --- Environment & secrets (never commit) ---
+.env
+.env.backup
+.env.production
+.env.local
+.env.*.local
+!.env.example
+/auth.json
+
+# --- Dependencies ---
+/vendor/
+/node_modules/
+/public/build
+/public/hot
+/public/storage
+
+# --- Laravel runtime / cache ---
+/bootstrap/cache/*
+!bootstrap/cache/.gitignore
+/storage/*.key
+/storage/pail
+/database/*.sqlite
+/database/*.sqlite-journal
+.phpunit.result.cache
+/.phpunit.cache
+
+# --- Agent local (not for public submit) ---
+/prompt-rules/
+
+# --- Scaffold leftover (delete locally if present) ---
+/_scaffold/
+
+# --- IDE / OS ---
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+.phpactor.json
+*.code-workspace
+Homestead.json
+Homestead.yaml
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log

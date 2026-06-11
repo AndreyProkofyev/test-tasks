@@ -1,0 +1,23 @@
+---
+description: Notification Service practice sandbox — project canon, Laravel stack, WSL docker, integration tests
+globs: "**/*"
+alwaysApply: true
+---
+
+# Notification Service practice (`132849981`)
+
+Load project prompt-rules before scaffold or edits.
+
+## Protocol
+
+1. [`prompt-rules/INDEX.md`](../prompt-rules/INDEX.md)
+2. [`prompt-rules/CLAUDE.md`](../prompt-rules/CLAUDE.md)
+3. [`plans/PLAN.md`](../plans/PLAN.md)
+4. Parent learning practice: [`../../prompt-rules/INDEX.md`](../../prompt-rules/INDEX.md) — Practice section
+5. Stack: [`.cursor/skills/laravel-stack-practice/SKILL.md`](../skills/laravel-stack-practice/SKILL.md)
+6. Commands: [`.cursor/skills/wsl-shell-execution/SKILL.md`](../skills/wsl-shell-execution/SKILL.md)
+
+## Do not
+
+- Copy CV mock snippets into this tree.
+- Commit `vendor/`, `.env`, secrets.

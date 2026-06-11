@@ -1,0 +1,27 @@
+---
+description: New code — named arguments in multi-arg calls (PHP 8 name:, TS options object)
+alwaysApply: true
+---
+
+# Named arguments in new code
+
+**Канон:** [`prompt-rules/RULE_Named_Arguments_New_Code.md`](../prompt-rules/RULE_Named_Arguments_New_Code.md)  
+**Skill:** [`.cursor/skills/named-arguments-new-code/SKILL.md`](../skills/named-arguments-new-code/SKILL.md)
+
+## Policy (new files)
+
+- **Не** `func(1, 2, 3)` при **2+ аргументах** — именовать параметры.
+- **PHP:** `func(param1: $a, param2: $b)` (PHP 8+).
+- **TypeScript / JavaScript:** options-object `{ param1: a, param2: b }`.
+- **Python:** `func(param1=a, param2=b)`.
+
+## Exceptions
+
+- Один позиционный аргумент.
+- Vararg / spread, операторы, `new ClassName($single)`.
+- Laravel config arrays (`['--force' => true]`) — ключи уже именованы.
+
+## Scope
+
+- **Обязательно:** файлы, **созданные** в текущей задаче.
+- **Не обязательно:** массовый рефактор старых call sites без запроса.
