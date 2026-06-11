@@ -6,6 +6,7 @@
 
 | Tool | When | Command (WSL) |
 |------|------|---------------|
+| **Composer audit** | Before commit / submit | `make audit` |
 | **Laravel Pint** | Before commit / submit | `make pint` |
 | **PHPStan** (Larastan L5) | Before submit | `make phpstan` |
 | **Rector** dry-run | Before submit | `make rector` |

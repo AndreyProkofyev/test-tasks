@@ -1,11 +1,13 @@
-# --- Not part of Laravel runtime (exclude from image build context) ---
+# Build context for docker/php/Dockerfile — only COPY: docker/php/entrypoint.sh
+# App code is bind-mounted at runtime (see docker-compose.yml x-laravel-volumes).
+
+# --- Host-only docs & agent ---
 docs/
-plans/
 AGENTS.md
 AGENT_NEXT_SESSION.md
 README.md
 
-# --- Host-only tooling ---
+# --- IDE, inspections, empty host scripts ---
 .cursor/
 .idea/
 .vscode/
@@ -13,9 +15,10 @@ README.md
 .fleet/
 *.code-workspace
 .phpactor.json
+inspections/
 
-# --- Docker / infra (defined outside app tree) ---
-docker/
+# --- Docker / infra (entrypoint COPY'd separately; nginx config runtime-mounted) ---
+docker/nginx/
 docker-compose.yml
 .dockerignore
 Makefile
@@ -24,20 +27,41 @@ Makefile
 .git/
 .gitattributes
 
-# --- Junk / local ---
-_scaffold/
-Homestead.json
-Homestead.yaml
+# --- Laravel tree (bind-mounted — not baked into image) ---
+app/
+artisan
+bootstrap/
+config/
+database/
+public/
+resources/
+routes/
+storage/
+tests/
+vendor/
+node_modules/
+composer.json
+composer.lock
+package.json
+phpunit.xml
+vite.config.js
+phpstan.neon.dist
+rector.php
 
-# --- Dependencies (installed in container or via compose mount) ---
-# vendor/ omitted — entrypoint may composer install into mounted volume
-
-# --- Env secrets (inject via compose env / mounted .env at runtime) ---
+# --- Env secrets (mounted .env at runtime) ---
 .env
 .env.*
 !.env.example
 
-# --- OS ---
+# --- Cache / test artifacts ---
+.phpunit.cache
+.phpunit.result.cache
+/public/build
+/public/hot
+
+# --- OS / junk ---
+Homestead.json
+Homestead.yaml
 .DS_Store
 Thumbs.db
 *.log

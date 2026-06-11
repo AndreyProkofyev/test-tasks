@@ -15,7 +15,7 @@ Related: [`0003-idempotency-reliability.md`](./0003-idempotency-reliability.md),
 
 - Clear separation: Domain throws, Infrastructure translates I/O, Http maps to JSON.
 - Laravel JSON error shape for MVP (not RFC 7807).
-- Integration tests: submit bar TZ 1–5; error paths E1–E3 stretch; E6/E7 deferred (variant A — skill).
+- Integration tests: submit bar TZ 1–5; stretch E1–E3, R2/R3, E6/E7; A4 limits + IST policy (27 tests total).
 
 ## Decision — taxonomy
 
@@ -29,7 +29,7 @@ App\Domain\Exception\
   GatewayException
     TransientGatewayException  # retry job
     PermanentGatewayException  # dropped, no retry
-  IdempotencyStoreException    # Redis/PG store failure
+  IdempotencyStoreUnavailable  # Redis/PG store failure (fail closed → 503)
 ```
 
 **Not exceptions:** duplicate idempotency same payload → 200/202 replay; validation → FormRequest 422.
@@ -45,7 +45,9 @@ App\Domain\Exception\
 | Redis down (fail closed) | 503 | `{ message, error_code: "idempotency_store_unavailable" }` |
 | Unexpected bug | 500 | `{ message }` — details in logs + Sentry only |
 
-**Implementation:** `Infrastructure\Http\ExceptionMapper` or Laravel `bootstrap/app.php` `withExceptions()` — not in controllers.
+**Implementation:** Laravel `bootstrap/app.php` `withExceptions()` — not in controllers. Client errors (`404`/`409`/`503`) in `dontReport`; `409` logs `warning` in renderer.
+
+**Job `failed()`:** delegates to `NotificationFailedHandler` (Application); Job uses `resolve()` (Laravel passes only `Throwable` to `failed()`).
 
 ## Decision — job mapping
 

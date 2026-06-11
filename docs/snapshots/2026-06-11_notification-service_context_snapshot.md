@@ -22,7 +22,7 @@
 | ADR | 0001–0008 **Accepted** |
 | Laravel skeleton | **Committed** (`fa7fee1`) — vendor gitignored |
 | `docker-compose.yml` | Selective Laravel bind-mounts; `.env` mount; nginx volumes explicit; `docker compose config` **OK** |
-| `.dockerignore` | `docs/`, `plans/`, `.cursor/`, `.idea/`, `docker/` excluded from build context |
+| `.dockerignore` | `docs/`, `.cursor/`, `.idea/`, `docker/` excluded from build context |
 | Agent canon | `docs/prompt-rules/` — **gitignored**, not in container |
 | `docs/dev/REPO_LAYOUT.md` | **Added** — zones table |
 | `Makefile` | **Нет** (P2) |
@@ -41,7 +41,7 @@
 
 - `docs/prompt-rules/` on disk; root `prompt-rules/` removed.
 - `docker compose config --quiet` passes (WSL).
-- Path refs updated in AGENTS, README, `.cursor/`, `docs/adr`, `docs/roadmap`, `plans/`.
+- Path refs updated in AGENTS, README, `.cursor/`, `docs/adr`, `docs/roadmap`, `docs/plans/`.
 
 ## Remaining work (ordered)
 
@@ -76,7 +76,7 @@ Handoff: @docs/snapshots/2026-06-11_notification-service_context_snapshot.md
 Layout: @docs/dev/REPO_LAYOUT.md
 ТЗ: @docs/source/TEST_ASSIGNMENT.md
 ADR: @docs/adr/README.md
-План: @plans/PLAN.md
+План: @docs/plans/PLAN.md
 Improve: @docs/improve/IMPR-NS-03_Submit_README_Tasks.md
 Задача: P2 — Makefile, .env.example, make up verify
 ```

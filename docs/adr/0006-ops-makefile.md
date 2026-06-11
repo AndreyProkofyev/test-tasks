@@ -27,21 +27,23 @@ TZ requires `docker-compose up` one-liner and README runbook. Operator: **Makefi
 | `make up` | `docker compose up -d` |
 | `make down` | `docker compose down` |
 | `make logs` | `docker compose logs -f --tail=100` |
-| `make migrate` | `docker compose exec -T app php artisan migrate --force` |
-| `make test` | `docker compose exec -T app php artisan test --filter=Notification` — integration, sequential |
-| `make test-parallel` | `docker compose exec -T app php artisan test --parallel` — unit / isolated feature |
-| `make pint` | `docker compose exec -T app vendor/bin/pint --test` |
-| `make phpstan` | `docker compose exec -T app vendor/bin/phpstan analyse` |
-| `make rector` | `docker compose exec -T app vendor/bin/rector process --dry-run` |
-| `make lint` | `pint` → `phpstan` → `rector` |
+| `make migrate` | `docker compose exec -T notification_service_app php artisan migrate --force` |
+| `make test` | `php artisan test` — full suite, **PHPUnit sequential** |
+| `make test-parallel` | `php artisan test --parallel` — same suite, **ParaTest** (4 workers) |
+| `make audit` | `docker compose exec -T notification_service_app composer audit` |
+| `make pint` | `docker compose exec -T notification_service_app vendor/bin/pint --test` |
+| `make phpstan` | `docker compose exec -T notification_service_app vendor/bin/phpstan analyse` |
+| `make rector` | `docker compose exec -T notification_service_app vendor/bin/rector process --dry-run` |
+| `make lint` | `audit` → `pint` → `phpstan` → `rector` |
 | `make verify` | `lint` + `test` + `test-parallel` — submit gate (P6) |
-| `make shell` | `docker compose exec app bash` |
+| `make smoke` | E2E HTTP smoke via [`docs/scripts/smoke-e2e.sh`](../scripts/smoke-e2e.sh) |
+| `make shell` | `docker compose exec notification_service_app bash` |
 
 Makefile file created in **P2** (after ADR Accepted).
 
 ### Compose services
 
-`app`, `nginx` (:8081), `postgres`, `redis`, `rabbitmq` (:15672 management), `worker-transactional` (`--tries=5`), `worker-marketing` (`--tries=3`).
+`notification_service_app`, `notification_service_nginx` (:8081), `notification_service_postgres`, `notification_service_redis`, `notification_service_rabbitmq` (:15672 management), `notification_service_worker_transactional` (`--tries=5`), `notification_service_worker_marketing` (`--tries=3`). Compose project: `notification_service`.
 
 ## Alternatives considered
 

@@ -11,7 +11,7 @@
 |------|--------|
 | ТЗ | [`docs/source/TEST_ASSIGNMENT.md`](../source/TEST_ASSIGNMENT.md) из PDF |
 | ADR | 0001–0004 **Accepted** (2026-06-09) — **ожидает revalidation** по решению оператора |
-| `plans/PLAN.md` | Status **Planning** — scaffold не начат |
+| `docs/plans/PLAN.md` | Status **Planning** — scaffold не начат |
 | Laravel / app code | **Нет** |
 | `docker-compose.yml` | Черновик на диске, **не verified** |
 | `docs/prompt-rules/` | **48** `.md` — локальный канон + [`SYNC_MANIFEST.md`](../prompt-rules/SYNC_MANIFEST.md) (37 verbatim sync) |
@@ -50,7 +50,7 @@
 2. **Итерация ADR roadmap (P0):** draft ADR 0001–0004, новые 0005 (logging), 0006 (ops/Makefile), `docs/dev/TZ_ADR_TRACEABILITY.md`, `docs/dev/PACKAGES_RESEARCH.md` (Packagist verify, TBD до обсуждения).
 3. Обсуждение Laravel-пакетов с оператором (без галлюцинаций).
 4. `docs/roadmap/ROADMAP_Notification_Service.md` + architect/CTO review.
-5. Фазовые `plans/PLAN_P*.md` — после Accepted ADR.
+5. Фазовые `docs/plans/PLAN_P*.md` — после Accepted ADR.
 6. **Только после gate:** P2 Environment (compose, Makefile) → код.
 
 ## Blockers
@@ -68,7 +68,7 @@
 Канон: @docs/prompt-rules/AGENT_START.md @docs/prompt-rules/INDEX.md @docs/snapshots/INDEX.md
 ТЗ: @docs/source/TEST_ASSIGNMENT.md
 ADR: @docs/adr/README.md
-План: @plans/PLAN.md
+План: @docs/plans/PLAN.md
 Handoff: @docs/snapshots/2026-06-10_notification-service_context_snapshot.md
 Задача: продолжить ADR roadmap (P0) или execute по решению оператора
 ```
@@ -78,7 +78,7 @@ Handoff: @docs/snapshots/2026-06-10_notification-service_context_snapshot.md
 | File | Change |
 |------|--------|
 | `docs/source/TEST_ASSIGNMENT.md` | created from PDF |
-| `README.md`, `plans/PLAN.md`, `AGENTS.md`, `docs/adr/README.md` | TZ + canon links |
+| `README.md`, `docs/plans/PLAN.md`, `AGENTS.md`, `docs/adr/README.md` | TZ + canon links |
 | `prompt-rules/SYNC_MANIFEST.md` | created |
 | `prompt-rules/INDEX.md` | restructured — local primary |
 | `prompt-rules/*` (37 files) | verbatim sync ai + learning |
