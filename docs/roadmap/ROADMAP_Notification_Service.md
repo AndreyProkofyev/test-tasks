@@ -32,14 +32,14 @@ flowchart LR
 
 | Phase | Name | Primary deliverable | Plan file |
 |-------|------|---------------------|-----------|
-| **P0** | ADR & traceability | Draft ADR 0001–0008, packages locked | [`../../plans/PLAN.md`](../../plans/PLAN.md) |
+| **P0** | ADR & traceability | Draft ADR 0001–0008, packages locked | [`../plans/PLAN.md`](../plans/PLAN.md) |
 | **P1** | Docs sync & gate | Sync chat decisions; REVIEW checklist | this file + REVIEW |
-| **P2** | Environment | `make up`, L12 + PHP 8.4, Makefile | `plans/PLAN_P2_Environment.md` (planned) |
-| **P3** | Domain & DB | Migrations, Domain ports, hex layout | `plans/PLAN_P3_Domain.md` (planned) |
-| **P4** | Bulk & queue | POST bulk, idempotency, RMQ workers | `plans/PLAN_P4_BulkQueue.md` (planned) |
-| **P5** | History & delivery | GET history, mock gateways, FSM sim | `plans/PLAN_P5_HistoryDelivery.md` (planned) |
-| **P6** | Tests & quality | TZ + E/R scenarios, `make verify` | `plans/PLAN_P6_TestsQuality.md` (planned) |
-| **P7** | Submit | README, Swagger, Postman, public repo | `plans/PLAN_P7_Submit.md` (planned) |
+| **P2** | Environment | `make up`, L12 + PHP 8.4, Makefile | `../plans/PLAN_P2_Environment.md` (planned) |
+| **P3** | Domain & DB | Migrations, Domain ports, hex layout | `../plans/PLAN_P3_Domain.md` (planned) |
+| **P4** | Bulk & queue | POST bulk, idempotency, RMQ workers | `../plans/PLAN_P4_BulkQueue.md` (planned) |
+| **P5** | History & delivery | GET history, mock gateways, FSM sim | `../plans/PLAN_P5_HistoryDelivery.md` (planned) |
+| **P6** | Tests & quality | TZ + E/R scenarios, `make verify` | `../plans/PLAN_P6_TestsQuality.md` (planned) |
+| **P7** | Submit | README, Swagger, Postman, public repo | `../plans/PLAN_P7_Submit.md` (planned) |
 
 ---
 
@@ -74,13 +74,13 @@ flowchart LR
 
 - Pass 1 + **Pass 2** sync (ADR, RULE, handoff README/AGENT_NEXT_SESSION/skill, ADR 0008 test tiers)
 - This roadmap + [`REVIEW_Architect_CTO_ADR.md`](./REVIEW_Architect_CTO_ADR.md)
-- Phase plan stubs `plans/PLAN_P2..P7.md`
+- Phase plan stubs `../plans/PLAN_P2..P7.md`
 
 **Exit criteria:**
 
 - [x] All ADR reflect chat decisions (Pass 1 sync)
 - [x] REVIEW checklist complete → **Accepted** (2026-06-10)
-- [x] `plans/PLAN.md` links roadmap
+- [x] `../plans/PLAN.md` links roadmap
 
 **Status:** **done** (gate Accepted; IMPR P0/P1 → ADR Amendments).
 
@@ -289,7 +289,7 @@ Detail and priorities: [`../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Ana
 
 ## Related
 
-- Master plan: [`../../plans/PLAN.md`](../../plans/PLAN.md)
+- Master plan: [`../plans/PLAN.md`](../plans/PLAN.md)
 - Traceability: [`../dev/TZ_ADR_TRACEABILITY.md`](../dev/TZ_ADR_TRACEABILITY.md)
 - Improve backlog: [`../improve/README.md`](../improve/README.md) · [IMPR-NS-01 TZ/ADR gap analysis](../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Analysis.md)
 - Readiness: [`STATUS_Project_Readiness.md`](./STATUS_Project_Readiness.md)

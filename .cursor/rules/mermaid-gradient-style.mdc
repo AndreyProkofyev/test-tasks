@@ -1,0 +1,59 @@
+---
+description: Gradient green→yellow Mermaid styling for all diagrams
+alwaysApply: true
+---
+
+# Mermaid — gradient style (operator preference)
+
+**Always** style Mermaid diagrams with a **left→right green gradient** (dark → light → yellow). Do not ship plain unstyled Mermaid unless the user explicitly asks for minimal/no styling.
+
+## Palette (progression)
+
+| Stage | Meaning | `fill` | `color` (text) |
+|-------|---------|--------|----------------|
+| 1 | done / earliest / stable | `#2d6a4f` | `#fff` |
+| 2 | done / mature | `#2d6a4f` | `#fff` |
+| 3 | active / core | `#40916c` | `#fff` |
+| 4 | in progress | `#52b788` | `#000` |
+| 5 | next / pending / final gate | `#e9c46a` | `#000` |
+
+Map nodes along the flow: **start = darkest green**, **end / not-yet = yellow**.
+
+## Syntax
+
+Use `style` after the graph body:
+
+```mermaid
+flowchart LR
+  A[Step 1] --> B[Step 2] --> C[Step 3]
+
+  style A fill:#2d6a4f,color:#fff
+  style B fill:#40916c,color:#fff
+  style C fill:#e9c46a,color:#000
+```
+
+## Conventions
+
+- **Linear phases / roadmap:** `flowchart LR`, one color step per node along the chain.
+- **Status in one diagram:** done → `#2d6a4f`, partial → `#52b788`, open → `#e9c46a`.
+- **Branching flows:** trunk nodes darker; leaf / optional paths lighter; terminal success stays green, blocked / TBD stays yellow.
+- Keep **GitLab-safe** quoting from `docs/prompt-rules/RULE_Mermaid_GitLab_Docs.md` (quoted labels for RU, spaces, `:`).
+
+## Template (phase index P0–P7)
+
+```mermaid
+flowchart LR
+  P0[P0 ADR] --> P1[P1 Gate] --> P2[P2 Env] --> P3[P3 Domain]
+  P3 --> P4[P4 Bulk] --> P5[P5 History] --> P6[P6 Quality] --> P7[P7 Submit]
+
+  style P0 fill:#2d6a4f,color:#fff
+  style P1 fill:#2d6a4f,color:#fff
+  style P2 fill:#2d6a4f,color:#fff
+  style P3 fill:#2d6a4f,color:#fff
+  style P4 fill:#40916c,color:#fff
+  style P5 fill:#52b788,color:#000
+  style P6 fill:#52b788,color:#000
+  style P7 fill:#e9c46a,color:#000
+```
+
+Adjust per-node colors to reflect **actual** completion when reporting status.

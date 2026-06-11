@@ -1,12 +1,13 @@
 # Snapshots — Notification Service (`132849981`)
 
-Context handoff для следующих сессий агента.
-
 | Date | File | Scope |
 |------|------|--------|
-| 2026-06-11 | [`2026-06-11_notification-service_context_snapshot.md`](./2026-06-11_notification-service_context_snapshot.md) | Repo layout, `docs/prompt-rules/`, IMPR-NS-03, P2 next — session 2 |
-| 2026-06-10 | [`2026-06-10_notification-service_context_snapshot.md`](./2026-06-10_notification-service_context_snapshot.md) | TZ MD, prompt-rules sync, ADR roadmap plan, operator decisions |
+| 2026-06-10 | [`2026-06-10_notification-service_submit-push_context_snapshot.md`](./2026-06-10_notification-service_submit-push_context_snapshot.md) | **Latest** — 29 tests, MIT, push to GitHub |
+| 2026-06-10 | [`2026-06-10_notification-service_pre-commit-hygiene_context_snapshot.md`](./2026-06-10_notification-service_pre-commit-hygiene_context_snapshot.md) | ignore files, repo hygiene |
+| 2026-06-10 | [`2026-06-10_notification-service_post-inspection_context_snapshot.md`](./2026-06-10_notification-service_post-inspection_context_snapshot.md) | inspections triaged |
+| 2026-06-11 | [`2026-06-11_notification-service_pre-submit_context_snapshot.md`](./2026-06-11_notification-service_pre-submit_context_snapshot.md) | superseded |
+| 2026-06-11 | [`2026-06-11_notification-service_environment-ready_context_snapshot.md`](./2026-06-11_notification-service_environment-ready_context_snapshot.md) | P2 env |
 
-**Latest:** [`2026-06-11_notification-service_context_snapshot.md`](./2026-06-11_notification-service_context_snapshot.md)
+**Latest:** [`2026-06-10_notification-service_submit-push_context_snapshot.md`](./2026-06-10_notification-service_submit-push_context_snapshot.md)
 
-**Last-updated:** 2026-06-11
+**Last-updated:** 2026-06-10

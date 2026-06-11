@@ -1,10 +1,10 @@
 # IMPR-NS-03 — Submit README (clone → `make up`)
 
-**Status:** **open**  
+**Status:** **partial** — README/Swagger/Postman draft; public repo pending  
 **Priority:** Must (P7 submit; черновик секций — с P6)  
 **Date:** 2026-06-11  
 **TZ:** [`../source/TEST_ASSIGNMENT.md`](../source/TEST_ASSIGNMENT.md) — «Как сдавать результат», п. 2  
-**Roadmap:** P7 [`ROADMAP_Notification_Service.md`](../roadmap/ROADMAP_Notification_Service.md) · `plans/PLAN_P7_Submit.md` (planned)
+**Roadmap:** P7 [`ROADMAP_Notification_Service.md`](../roadmap/ROADMAP_Notification_Service.md) · `../plans/PLAN_P7_Submit.md` (planned)
 
 ---
 
@@ -94,7 +94,7 @@ curl http://localhost:8081    # smoke
 **ID:** `IMPR-NS-03-T3`  
 **Status:** **open**
 
-**Goal:** один корневой README для публичного repo; внутренняя разработка — через `docs/`, `plans/`, `AGENTS.md`.
+**Goal:** один корневой README для публичного repo; внутренняя разработка — через `docs/` (в т.ч. `docs/plans/`), `AGENTS.md`.
 
 ### Decision
 

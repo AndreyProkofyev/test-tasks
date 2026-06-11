@@ -9,24 +9,59 @@ description: Lifecycle for notification service practice sandbox — README, PLA
 
 ## When to use
 
-- New or resumed work on `vacancy_132849981_notification_service`
-- «Scaffold», «подними sandbox», next step from [`plans/PLAN.md`](../../plans/PLAN.md)
+- Resume work on `vacancy_132849981_notification_service`
+- Phase planning, submit prep, handoff
 
 ## Always also load
 
 - [`../../../docs/prompt-rules/RULE_Project_TZ_Readonly.md`](../../../docs/prompt-rules/RULE_Project_TZ_Readonly.md)
-- [`../../../docs/prompt-rules/INDEX.md`](../../../docs/prompt-rules/INDEX.md)
+- Local handoff (gitignored): [`../../../AGENT_NEXT_SESSION.md`](../../../AGENT_NEXT_SESSION.md)
+- Layout: [`../../../docs/dev/REPO_LAYOUT.md`](../../../docs/dev/REPO_LAYOUT.md)
+- Latest handoff: [`../../../docs/snapshots/2026-06-10_notification-service_submit-push_context_snapshot.md`](../../../docs/snapshots/2026-06-10_notification-service_submit-push_context_snapshot.md)
 
-## Notification service (`132849981`) specifics
+## Pre-commit hygiene (2026-06-10)
+
+| Item | Status |
+|------|--------|
+| `_scaffold/` | **removed** — was staging only |
+| `.gitignore` / `.dockerignore` | aligned with bind-mount model |
+| `inspections/` | **local only** — entire folder gitignored |
+
+## Phase status (2026-06-10)
+
+| Phase | Status |
+|-------|--------|
+| P0–P1 ADR | **done** |
+| P2 Environment | **done** |
+| P3 Domain & DB | **done** |
+| P4 Bulk & queue | **done** (A4 validation) |
+| P5 History & delivery | **done** (pagination A6 deferred) |
+| P6 Tests & quality | **done** — 29 tests, `make verify` |
+| Inspections | P2/P3 code **done**; P1 IDE — operator |
+| P7 Submit | **pending** — commit + push `git@github.com:AndreyProkofyev/test-tasks.git` |
+
+## Key artifacts
 
 | Topic | Path |
 |-------|------|
-| Agent canon | `docs/prompt-rules/` (gitignored) — not for public submit |
-| Repo zones | [`docs/dev/REPO_LAYOUT.md`](../../../docs/dev/REPO_LAYOUT.md) |
-| Submit README (ТЗ) | [`docs/improve/IMPR-NS-03_Submit_README_Tasks.md`](../../../docs/improve/IMPR-NS-03_Submit_README_Tasks.md) — P7; clone → `make up` |
-| Ops runbook | [`docs/improve/IMPR-NS-02_Ops_Runbook_Tasks.md`](../../../docs/improve/IMPR-NS-02_Ops_Runbook_Tasks.md) |
-| Handoff | [`docs/snapshots/INDEX.md`](../../../docs/snapshots/INDEX.md) |
+| Plan | [`docs/plans/PLAN.md`](../../../docs/plans/PLAN.md) |
+| Submit README | [`README.md`](../../../README.md) |
+| Traceability | [`docs/dev/TZ_ADR_TRACEABILITY.md`](../../../docs/dev/TZ_ADR_TRACEABILITY.md) |
+| Readiness | [`docs/roadmap/STATUS_Project_Readiness.md`](../../../docs/roadmap/STATUS_Project_Readiness.md) |
+| PHPStorm | [`docs/dev/PHPSTORM.md`](../../../docs/dev/PHPSTORM.md) |
+| Repo layout | [`docs/dev/REPO_LAYOUT.md`](../../../docs/dev/REPO_LAYOUT.md) |
+| Inspections | [`inspections/README.md`](../../../inspections/README.md) |
+| Snapshots | [`docs/snapshots/INDEX.md`](../../../docs/snapshots/INDEX.md) |
 
-**Commit scope:** `NOTIFY-SERVICE` (Conventional Commits). Commits only when operator asks.
+## Git
 
-**Public GitHub target:** reviewer clones repo → README Quick Start → `make up` / `docker compose up` — implement in P7 (IMPR-NS-03), not internal README agent links.
+- Branch: `NOTIFY-SERVICE`
+- Remote: `git@github.com:AndreyProkofyev/test-tasks.git`
+- Commits: **only when operator asks**
+- **Do not push:** `docs/prompt-rules/`, `AGENT_NEXT_SESSION.md`, `inspections/`, `.env`
+
+## Do not
+
+- Copy CV mock snippets into tree
+- Commit `vendor/`, `.env`, secrets
+- Re-scaffold Docker without reason

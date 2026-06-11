@@ -1,6 +1,6 @@
 # IMPR-NS-02 — Ops & troubleshooting runbook (tasks)
 
-**Status:** **open**  
+**Status:** **done** (2026-06-11)  
 **Priority:** Should (P2–P6; не блокирует scaffold, нужно для submit README и ops-зрелости)  
 **Date:** 2026-06-11  
 **Roadmap:** P2 [`RUNBOOK.md`](../ops/RUNBOOK.md) · [`FAILURE_MODES.md`](../ops/FAILURE_MODES.md) already exists

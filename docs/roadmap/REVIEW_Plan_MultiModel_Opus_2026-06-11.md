@@ -10,7 +10,7 @@
 | Artifact | Path |
 |----------|------|
 | Agent canon | `docs/prompt-rules/AGENT_START.md`, `docs/prompt-rules/INDEX.md` |
-| Plan | `plans/PLAN.md` |
+| Plan | `docs/plans/PLAN.md` |
 | Roadmap | `docs/roadmap/ROADMAP_Notification_Service.md` |
 | Architect gate | `docs/roadmap/REVIEW_Architect_CTO_ADR.md` |
 | ADR | `docs/adr/README.md`, `0001`–`0008` |

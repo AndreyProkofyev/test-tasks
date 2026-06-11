@@ -24,11 +24,10 @@
 .phpunit.result.cache
 /.phpunit.cache
 
-# --- Agent local canon under docs/ (not for public submit) ---
+# --- Agent local (not for public submit) ---
 /docs/prompt-rules/
-
-# --- Scaffold leftover (delete locally if present) ---
-/_scaffold/
+/AGENT_NEXT_SESSION.md
+/inspections/
 
 # --- IDE / OS ---
 /.fleet

@@ -10,7 +10,7 @@
 | Artifact | Path |
 |----------|------|
 | Agent canon | `docs/prompt-rules/AGENT_START.md`, `docs/prompt-rules/INDEX.md` |
-| Plan | `plans/PLAN.md` |
+| Plan | `docs/plans/PLAN.md` |
 | Roadmap | `docs/roadmap/ROADMAP_Notification_Service.md` |
 | Architect gate | `docs/roadmap/REVIEW_Architect_CTO_ADR.md` |
 | ADR | `docs/adr/README.md`, `0001`–`0008` |
@@ -42,7 +42,7 @@ Operator decisions (not disputed): Laravel 12 + PHP 8.4, RabbitMQ, Redis cache d
 |----|----------|------|-------|----------------|
 | **B1** | **High (P2)** | `docker-compose.yml:76` | `worker-transactional` имеет `--tries=3`; ADR 0002/0003 требуют **`--tries=5`** для tx-lane | Исправить до старта P2; tracked в ROADMAP P0 exit criteria |
 | **B2** | Medium (P2) | `docker-compose.yml` env | Нет `CACHE_STORE=redis`, `SENTRY_LARAVEL_DSN=`, `IDEMPOTENCY_REDIS_FALLBACK_PG=false` | Единый канон: compose `&app_env` или явно «только `.env`» в ADR 0006 |
-| **B3** | Medium (P2, не gate) | `plans/` | Стабы `PLAN_P2..P7.md` отсутствуют при ссылках в ROADMAP/PLAN | Создать стабы или убрать из P1 scope |
+| **B3** | Medium (P2, не gate) | `docs/plans/` | Стабы `PLAN_P2..P7.md` отсутствуют при ссылках в ROADMAP/PLAN | Создать стабы или убрать из P1 scope |
 | **B4** | Gate (процессный) | `REVIEW_Architect_CTO_ADR.md` | Чекбоксы Draft/Accepted пусты — gate не запускался | Следующий шаг оператора/архитектора |
 
 ---

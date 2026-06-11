@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Notification Service API",
+    "description": "TZ 132849981 — bulk send and subscriber history. Base URL: http://localhost:8081/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081/api" },
+    { "key": "idempotencyKey", "value": "demo-idempotency-key-1" },
+    { "key": "subscriberId", "value": "subscriber-1" }
+  ],
+  "item": [
+    {
+      "name": "Bulk send (marketing SMS)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" },
+          { "key": "X-Request-Uuid", "value": "00000000-0000-4000-8000-000000000001" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"sms\",\n  \"body\": \"Hello from Postman\",\n  \"priority\": \"marketing\",\n  \"recipient_ids\": [\"subscriber-1\"]\n}"
+        },
+        "url": "{{baseUrl}}/notifications/bulk"
+      }
+    },
+    {
+      "name": "Bulk send (transactional email)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"email\",\n  \"body\": \"Transactional alert\",\n  \"priority\": \"transactional\",\n  \"recipient_ids\": [\"subscriber-1\"]\n}"
+        },
+        "url": "{{baseUrl}}/notifications/bulk"
+      }
+    },
+    {
+      "name": "Subscriber notification history",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/subscribers/{{subscriberId}}/notifications"
+      }
+    }
+  ]
+}

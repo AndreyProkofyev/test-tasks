@@ -1,0 +1,3 @@
+# Host / IDE entrypoint — container uses config/phpstan.neon (bind-mounted).
+includes:
+    - config/phpstan.neon
