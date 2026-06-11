@@ -12,7 +12,7 @@
 ## Principles
 
 - **ADR before code** — application scaffold only after architect gate → ADR **Accepted**.
-- **TDD-first** — integration scenarios from [`../../prompt-rules/SKILL_Notification_Integration_Tests.md`](../../prompt-rules/SKILL_Notification_Integration_Tests.md).
+- **TDD-first** — integration scenarios from [`../prompt-rules/SKILL_Notification_Integration_Tests.md`](../prompt-rules/SKILL_Notification_Integration_Tests.md).
 - **WSL-first** — docker compose via Makefile ([`../adr/0006-ops-makefile.md`](../adr/0006-ops-makefile.md)).
 - **Pragmatic Hexagonal** — [`../adr/0007-hexagonal-architecture.md`](../adr/0007-hexagonal-architecture.md).
 
@@ -111,7 +111,7 @@ flowchart LR
 - [ ] `make migrate` — empty schema or welcome migration
 - [ ] `make pint` passes on skeleton
 - [ ] Sentry no-op without DSN
-- [ ] README «quick start» section
+- [ ] README «quick start» черновик (финал — P7 [IMPR-NS-03-T1](../improve/IMPR-NS-03_Submit_README_Tasks.md))
 
 **Out of scope:** business API, domain migrations.
 
@@ -223,7 +223,7 @@ flowchart LR
 
 **Scope:**
 
-- README: `docker-compose up`, Makefile, env vars, enable Sentry, `queue:failed`
+- README: `docker-compose up`, Makefile, env vars — [IMPR-NS-03](../improve/IMPR-NS-03_Submit_README_Tasks.md); Sentry, `queue:failed` в ops
 - Swagger + [`../api/postman/`](../api/postman/) collection (create dir)
 - Public GitHub/GitLab remote (operator TBD)
 - Final architect self-review against REVIEW checklist
@@ -282,6 +282,7 @@ Detail and priorities: [`../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Ana
 | Public repo URL | P7 operator |
 | Rate limiting | out of MVP |
 | **Ops:** `docs/ops/` structure (README, RUNBOOK) | P2 · [IMPR-NS-02-T1](../improve/IMPR-NS-02_Ops_Runbook_Tasks.md) |
+| **Submit README** (clone → `make up`, API links) | P7 · [IMPR-NS-03](../improve/IMPR-NS-03_Submit_README_Tasks.md) |
 | **Troubleshooting runbook** | P2/P6 · [IMPR-NS-02-T2](../improve/IMPR-NS-02_Ops_Runbook_Tasks.md) |
 
 ---

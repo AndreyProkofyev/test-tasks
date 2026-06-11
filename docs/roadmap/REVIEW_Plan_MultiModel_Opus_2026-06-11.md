@@ -2,14 +2,14 @@
 
 **Date:** 2026-06-11  
 **Reviewer role:** independent plan auditor (pre-execution, no code)  
-**Protocol:** [`../../prompt-rules/SKILL_Plan_Review_MultiModel.md`](../../prompt-rules/SKILL_Plan_Review_MultiModel.md) — B) план разработки (GPT → Codex → **Opus/Claude**)  
+**Protocol:** [`../prompt-rules/SKILL_Plan_Review_MultiModel.md`](../prompt-rules/SKILL_Plan_Review_MultiModel.md) — B) план разработки (GPT → Codex → **Opus/Claude**)  
 **Scope:** согласованность PLAN / ROADMAP / ADR 0001–0008 / skill / compose draft
 
 ## Inputs reviewed
 
 | Artifact | Path |
 |----------|------|
-| Agent canon | `prompt-rules/AGENT_START.md`, `prompt-rules/INDEX.md` |
+| Agent canon | `docs/prompt-rules/AGENT_START.md`, `docs/prompt-rules/INDEX.md` |
 | Plan | `plans/PLAN.md` |
 | Roadmap | `docs/roadmap/ROADMAP_Notification_Service.md` |
 | Architect gate | `docs/roadmap/REVIEW_Architect_CTO_ADR.md` |
@@ -17,7 +17,7 @@
 | Traceability | `docs/dev/TZ_ADR_TRACEABILITY.md` |
 | Packages | `docs/dev/PACKAGES_RESEARCH.md` |
 | Architecture | `docs/roadmap/ARCHITECTURE.md` |
-| Tests | `prompt-rules/SKILL_Notification_Integration_Tests.md` |
+| Tests | `docs/prompt-rules/SKILL_Notification_Integration_Tests.md` |
 | Quality | `docs/coding-standard/Practice_Laravel_Quality_Baseline.md`, `RULE_PHP_Standards.md` |
 | Compose draft | `docker-compose.yml` |
 
@@ -54,7 +54,7 @@ Operator decisions (not disputed): Laravel 12 + PHP 8.4, RabbitMQ, Redis cache d
 | ADR 0002/0003/0006/ROADMAP/ARCHITECTURE: tx `--tries=5` | `docker-compose.yml`: tx `--tries=3` | **High** (= B1) |
 | ТЗ: exactly-once = «огромный плюс» (опционально); ADR 0003 = business dedup | `TZ_ADR_TRACEABILITY.md`: «Exactly-once business level … covered» | Low (overclaim формулировки) |
 | Operator deferred: **E6, R4** | `SKILL_Notification_Integration_Tests.md` also defers **E7** | Low (косметика) |
-| ADR cross-links | `0004-domain-api.md:93` → `../../../prompt-rules/RULE_Security_NoSecrets.md` (лишний уровень) | Low (битый relative-link) |
+| ADR cross-links | `0004-domain-api.md:93` → `../../prompt-rules/RULE_Security_NoSecrets.md` (лишний уровень) | Low (битый relative-link) |
 
 ---
 

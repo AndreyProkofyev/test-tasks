@@ -19,7 +19,7 @@ Decisions: [`docs/adr/README.md`](../docs/adr/README.md) (0001–0008 **Accepted
 **ADR gate:** [`docs/roadmap/REVIEW_Architect_CTO_ADR.md`](../docs/roadmap/REVIEW_Architect_CTO_ADR.md)  
 Traceability: [`docs/dev/TZ_ADR_TRACEABILITY.md`](../docs/dev/TZ_ADR_TRACEABILITY.md)  
 Packages (locked): [`docs/dev/PACKAGES_RESEARCH.md`](../docs/dev/PACKAGES_RESEARCH.md)  
-Agent canon (primary): [`prompt-rules/INDEX.md`](../prompt-rules/INDEX.md) · sync: [`prompt-rules/SYNC_MANIFEST.md`](../prompt-rules/SYNC_MANIFEST.md).
+Agent canon (primary): [`docs/prompt-rules/INDEX.md`](../docs/prompt-rules/INDEX.md) · sync: [`docs/prompt-rules/SYNC_MANIFEST.md`](../docs/prompt-rules/SYNC_MANIFEST.md).
 
 ## Phase index
 
@@ -41,7 +41,7 @@ Agent canon (primary): [`prompt-rules/INDEX.md`](../prompt-rules/INDEX.md) · sy
 3. Workers: `notifications.transactional` vs `notifications.marketing` — ADR 0002
 4. Redis idempotency — ADR 0003
 5. Mock `SmsGateway`, `EmailGateway` — ADR 0004
-6. PHPUnit integration — TZ **1–5** submit bar; [`SKILL_Notification_Integration_Tests`](../prompt-rules/SKILL_Notification_Integration_Tests.md) (E1–E3, R2–R3 post-MVP)
+6. PHPUnit integration — TZ **1–5** submit bar; [`SKILL_Notification_Integration_Tests`](../docs/prompt-rules/SKILL_Notification_Integration_Tests.md) (E1–E3, R2–R3 post-MVP)
 
 ## Scaffold order (after ADR Accepted — P2+)
 

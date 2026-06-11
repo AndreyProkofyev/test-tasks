@@ -40,7 +40,7 @@ Related: [`0004-domain-api.md`](./0004-domain-api.md), [`0008-exception-handling
 1. **Forbidden** in Domain/Application: `Illuminate\*`, Eloquent, facades, `Sentry\*`.
 2. Jobs delegate to Application handlers only.
 3. `declare(strict_types=1)` on all new PHP files.
-4. Named arguments for 2+ params — [`RULE_Named_Arguments_New_Code.md`](../../prompt-rules/RULE_Named_Arguments_New_Code.md).
+4. Named arguments for 2+ params — [`RULE_Named_Arguments_New_Code.md`](../prompt-rules/RULE_Named_Arguments_New_Code.md).
 
 ### Design patterns — agent process
 

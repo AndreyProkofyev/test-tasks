@@ -77,4 +77,4 @@ Gateway `send()` throws only `Transient*` or `Permanent*` — not raw transport 
 ## Links
 
 - Retry/DLQ: [`0003-idempotency-reliability.md`](./0003-idempotency-reliability.md)
-- Tests: [`../../prompt-rules/SKILL_Notification_Integration_Tests.md`](../../prompt-rules/SKILL_Notification_Integration_Tests.md) — variant A tiers
+- Tests: [`../prompt-rules/SKILL_Notification_Integration_Tests.md`](../prompt-rules/SKILL_Notification_Integration_Tests.md) — variant A tiers

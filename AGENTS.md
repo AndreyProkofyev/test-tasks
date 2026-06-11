@@ -4,9 +4,9 @@ Operational layer for Cursor in this practice sandbox.
 
 ## Canon entrypoints
 
-- [`prompt-rules/INDEX.md`](prompt-rules/INDEX.md)
-- [`prompt-rules/AGENT_START.md`](prompt-rules/AGENT_START.md)
-- [`prompt-rules/CLAUDE.md`](prompt-rules/CLAUDE.md)
+- [`docs/prompt-rules/INDEX.md`](docs/prompt-rules/INDEX.md)
+- [`docs/prompt-rules/AGENT_START.md`](docs/prompt-rules/AGENT_START.md)
+- [`docs/prompt-rules/CLAUDE.md`](docs/prompt-rules/CLAUDE.md)
 - Parent learning repo: [`../../prompt-rules/INDEX.md`](../../prompt-rules/INDEX.md) (Practice section)
 
 ## Cursor (deployed)
@@ -20,8 +20,8 @@ Operational layer for Cursor in this practice sandbox.
 | Path | Role |
 |------|------|
 | [`docs/source/TEST_ASSIGNMENT.md`](docs/source/TEST_ASSIGNMENT.md) | Изначальные требования (из PDF) |
-| [`prompt-rules/INDEX.md`](prompt-rules/INDEX.md) | **Primary** agent canon (local) |
-| [`prompt-rules/SYNC_MANIFEST.md`](prompt-rules/SYNC_MANIFEST.md) | Upstream sync registry |
+| [`docs/prompt-rules/INDEX.md`](docs/prompt-rules/INDEX.md) | **Primary** agent canon (local) |
+| [`docs/prompt-rules/SYNC_MANIFEST.md`](docs/prompt-rules/SYNC_MANIFEST.md) | Upstream sync registry |
 | [`docs/snapshots/INDEX.md`](docs/snapshots/INDEX.md) | Session handoff (latest snapshot) |
 | [`docs/adr/`](docs/adr/) | Architecture decisions (0001–0004) |
 | [`plans/PLAN.md`](plans/PLAN.md) | MVP scope, scaffold gate |
@@ -42,4 +42,4 @@ Operational layer for Cursor in this practice sandbox.
 
 - WSL-first for `docker compose` — see learning [`SKILL_WSL_Shell_Execution.md`](../../prompt-rules/SKILL_WSL_Shell_Execution.md).
 
-**Last-updated:** 2026-06-10 — local prompt-rules sync (37 files) + TZ MD
+**Last-updated:** 2026-06-11 — prompt-rules under `docs/` (gitignored); Docker app-only mounts

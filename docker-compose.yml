@@ -1,7 +1,4 @@
-# Project name → notification_service_* containers/network (no vacancy_* prefix).
-name: notification_service
-
-# Laravel app bind-mounts only — docs/, .cursor/ stay on host (see .dockerignore).
+# Laravel app bind-mounts only — docs/, plans/, .cursor/ stay on host (see .dockerignore).
 x-laravel-volumes: &laravel_volumes
   - ./app:/var/www/html/app
   - ./artisan:/var/www/html/artisan
@@ -27,54 +24,39 @@ x-nginx-volumes: &nginx_volumes
   - ./storage/app/public:/var/www/html/storage/app/public:ro
 
 services:
-  notification_service_app: &notification_service_app
-    container_name: notification_service_app
-    image: notification_service_app
+  app: &app
     build:
       context: .
       dockerfile: docker/php/Dockerfile
     volumes: *laravel_volumes
     environment: &app_env
-      # APP_DEBUG / APP_KEY — from mounted .env (see .env.example)
       APP_ENV: local
-      APP_URL: http://localhost:8081
-      DB_CONNECTION: pgsql
-      DB_HOST: notification_service_postgres
+      APP_DEBUG: "true"
+      DB_HOST: postgres
       DB_PORT: "5432"
       DB_DATABASE: notifications
       DB_USERNAME: notify
       DB_PASSWORD: notify_secret
-      REDIS_HOST: notification_service_redis
+      REDIS_HOST: redis
       REDIS_PORT: "6379"
       CACHE_STORE: redis
-      IDEMPOTENCY_DRIVER: redis
       IDEMPOTENCY_REDIS_FALLBACK_PG: "false"
       SENTRY_LARAVEL_DSN: ""
-      SENTRY_TRACES_SAMPLE_RATE: "0"
-      RABBITMQ_HOST: notification_service_rabbitmq
+      RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: "5672"
       RABBITMQ_USER: guest
       RABBITMQ_PASSWORD: guest
       RABBITMQ_VHOST: /
       QUEUE_CONNECTION: rabbitmq
-      SESSION_DRIVER: file
-      TMPDIR: /var/www/html/storage/framework/cache
     depends_on:
-      notification_service_postgres:
+      postgres:
         condition: service_healthy
-      notification_service_redis:
+      redis:
         condition: service_healthy
-      notification_service_rabbitmq:
+      rabbitmq:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\",9000)?0:1);'"]
-      interval: 10s
-      timeout: 5s
-      retries: 6
-      start_period: 120s
 
-  notification_service_nginx:
-    container_name: notification_service_nginx
+  nginx:
     image: nginx:1.27-alpine
     ports:
       - "8081:80"
@@ -83,26 +65,23 @@ services:
       - ./storage/app/public:/var/www/html/storage/app/public:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
-      notification_service_app:
-        condition: service_healthy
+      - app
 
-  notification_service_postgres:
-    container_name: notification_service_postgres
+  postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: notifications
       POSTGRES_USER: notify
       POSTGRES_PASSWORD: notify_secret
     volumes:
-      - notification_service_postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U notify -d notifications"]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  notification_service_redis:
-    container_name: notification_service_redis
+  redis:
     image: redis:7-alpine
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -110,8 +89,7 @@ services:
       timeout: 3s
       retries: 10
 
-  notification_service_rabbitmq:
-    container_name: notification_service_rabbitmq
+  rabbitmq:
     image: rabbitmq:3.13-management-alpine
     ports:
       - "15672:15672"
@@ -121,38 +99,31 @@ services:
       timeout: 5s
       retries: 12
 
-  notification_service_worker_transactional:
-    <<: *notification_service_app
-    container_name: notification_service_worker_transactional
+  worker-transactional:
+    <<: *app
     command: php artisan queue:work rabbitmq --queue=notifications.transactional --sleep=1 --tries=5 --timeout=90
-    healthcheck:
-      disable: true
     depends_on:
-      notification_service_app:
+      app:
+        condition: service_started
+      postgres:
         condition: service_healthy
-      notification_service_postgres:
+      redis:
         condition: service_healthy
-      notification_service_redis:
-        condition: service_healthy
-      notification_service_rabbitmq:
+      rabbitmq:
         condition: service_healthy
 
-  notification_service_worker_marketing:
-    <<: *notification_service_app
-    container_name: notification_service_worker_marketing
+  worker-marketing:
+    <<: *app
     command: php artisan queue:work rabbitmq --queue=notifications.marketing --sleep=1 --tries=3 --timeout=90
-    healthcheck:
-      disable: true
     depends_on:
-      notification_service_app:
+      app:
+        condition: service_started
+      postgres:
         condition: service_healthy
-      notification_service_postgres:
+      redis:
         condition: service_healthy
-      notification_service_redis:
-        condition: service_healthy
-      notification_service_rabbitmq:
+      rabbitmq:
         condition: service_healthy
 
 volumes:
-  notification_service_postgres_data:
-    name: notification_service_postgres_data
+  postgres_data:

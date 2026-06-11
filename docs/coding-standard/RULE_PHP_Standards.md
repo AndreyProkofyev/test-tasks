@@ -9,7 +9,7 @@
 |------|-------------|
 | `declare(strict_types=1);` | every new `.php` file |
 | PSR-1 / PSR-12 | Laravel Pint (`make pint`) |
-| Named args (2+ params) | [RULE_Named_Arguments_New_Code](../../prompt-rules/RULE_Named_Arguments_New_Code.md) |
+| Named args (2+ params) | [RULE_Named_Arguments_New_Code](../prompt-rules/RULE_Named_Arguments_New_Code.md) |
 | Domain/Application without `Illuminate\*` | PHPStan + review |
 | Port interfaces for external I/O | ADR 0007 |
 

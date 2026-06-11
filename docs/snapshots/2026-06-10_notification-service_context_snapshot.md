@@ -14,7 +14,7 @@
 | `plans/PLAN.md` | Status **Planning** — scaffold не начат |
 | Laravel / app code | **Нет** |
 | `docker-compose.yml` | Черновик на диске, **не verified** |
-| `prompt-rules/` | **48** `.md` — локальный канон + [`SYNC_MANIFEST.md`](../../prompt-rules/SYNC_MANIFEST.md) (37 verbatim sync) |
+| `docs/prompt-rules/` | **48** `.md` — локальный канон + [`SYNC_MANIFEST.md`](../prompt-rules/SYNC_MANIFEST.md) (37 verbatim sync) |
 | `LOCAL_CONTEXT.md` | **Нет** (есть только `LOCAL_CONTEXT.example.md`) |
 | Public GitHub repo | **TBD** (код в learning tree) |
 
@@ -32,7 +32,7 @@
 | ADR 0001–0004 | **Пересмотр** (draft → re-Accepted) + пакеты Laravel |
 | Repository | **learning tree only**; GitHub позже |
 | UI | **Нет** — API + OpenAPI/Postman |
-| Logging | `correlation_id` + [`RULE_Logging_Context_Minimum.md`](../../prompt-rules/RULE_Logging_Context_Minimum.md) |
+| Logging | `correlation_id` + [`RULE_Logging_Context_Minimum.md`](../prompt-rules/RULE_Logging_Context_Minimum.md) |
 | OPS/CLI | **Makefile** + compose wrappers, WSL-first |
 | Подход | TDD-first, стенографист (только факты) |
 
@@ -46,7 +46,7 @@
 
 ## Remaining work (ordered)
 
-1. Создать `prompt-rules/LOCAL_CONTEXT.md` из example.
+1. Создать `docs/prompt-rules/LOCAL_CONTEXT.md` из example.
 2. **Итерация ADR roadmap (P0):** draft ADR 0001–0004, новые 0005 (logging), 0006 (ops/Makefile), `docs/dev/TZ_ADR_TRACEABILITY.md`, `docs/dev/PACKAGES_RESEARCH.md` (Packagist verify, TBD до обсуждения).
 3. Обсуждение Laravel-пакетов с оператором (без галлюцинаций).
 4. `docs/roadmap/ROADMAP_Notification_Service.md` + architect/CTO review.
@@ -65,7 +65,7 @@
 ## Canon entrypoints (next session)
 
 ```text
-Канон: @prompt-rules/AGENT_START.md @prompt-rules/INDEX.md @docs/snapshots/INDEX.md
+Канон: @docs/prompt-rules/AGENT_START.md @docs/prompt-rules/INDEX.md @docs/snapshots/INDEX.md
 ТЗ: @docs/source/TEST_ASSIGNMENT.md
 ADR: @docs/adr/README.md
 План: @plans/PLAN.md
