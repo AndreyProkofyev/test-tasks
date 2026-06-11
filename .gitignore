@@ -28,6 +28,7 @@
 /docs/prompt-rules/
 /AGENT_NEXT_SESSION.md
 /inspections/
+/.cursor/
 
 # --- IDE / OS ---
 /.fleet

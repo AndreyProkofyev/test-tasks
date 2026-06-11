@@ -39,7 +39,7 @@ Operational layer for Cursor in this practice sandbox.
 - **Local only (gitignore):** `AGENT_NEXT_SESSION.md`, `inspections/` (PHPStorm exports + tooling).
 - Public submit repo: `git@github.com:AndreyProkofyev/test-tasks.git` (branch `NOTIFY-SERVICE`).
 - Commits only when user asks.
-- **Do not push:** `docs/prompt-rules/`, `AGENT_NEXT_SESSION.md`, `inspections/`, `.env`.
+- **Do not push:** `docs/prompt-rules/`, `AGENT_NEXT_SESSION.md`, `inspections/`, `.cursor/`, `.env`.
 
 ## Commands
 

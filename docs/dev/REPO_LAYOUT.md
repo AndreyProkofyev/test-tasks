@@ -12,7 +12,7 @@
 | **Inspections** | `inspections/` | **no** (`.gitignore`) | excluded | **no** |
 | **Infra** | `docker/php/entrypoint.sh` | yes | **COPY** (only app file in image) | entrypoint in image |
 | **Infra config** | `docker/nginx/`, `docker-compose.yml` | yes | excluded | nginx config mounted |
-| **IDE** | `.cursor/`, `.idea/` | partial / no | excluded | **no** |
+| **IDE / Cursor** | `.cursor/` | **no** (`.gitignore`) | excluded | **no** |
 
 ## Image vs runtime
 
@@ -29,7 +29,7 @@ PHP-FPM and workers need only the Laravel tree at runtime. ADR, roadmap, plans, 
 ## Agent entrypoints
 
 - Committed: `docs/adr/`, `docs/plans/PLAN.md`, `AGENTS.md`, `docs/snapshots/`
-- Local only: `AGENT_NEXT_SESSION.md`, `docs/prompt-rules/`, `inspections/` (entire folder)
+- Local only: `AGENT_NEXT_SESSION.md`, `docs/prompt-rules/`, `inspections/`, `.cursor/`
 
 ## CRLF note
 
