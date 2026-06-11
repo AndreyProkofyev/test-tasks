@@ -3,7 +3,7 @@
 Mermaid diagrams for architect review. **Status:** aligns with **Accepted** ADR 0001–0008 (gate 2026-06-10).
 
 **Sources:** [`../source/TEST_ASSIGNMENT.md`](../source/TEST_ASSIGNMENT.md), [`../adr/README.md`](../adr/README.md)  
-**Mermaid canon:** [`../../prompt-rules/RULE_Mermaid_GitLab_Docs.md`](../../prompt-rules/RULE_Mermaid_GitLab_Docs.md)
+**Mermaid canon:** [`../prompt-rules/RULE_Mermaid_GitLab_Docs.md`](../prompt-rules/RULE_Mermaid_GitLab_Docs.md)
 
 ---
 

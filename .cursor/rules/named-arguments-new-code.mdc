@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Named arguments in new code
 
-**Канон:** [`prompt-rules/RULE_Named_Arguments_New_Code.md`](../prompt-rules/RULE_Named_Arguments_New_Code.md)  
+**Канон:** [`docs/prompt-rules/RULE_Named_Arguments_New_Code.md`](../../docs/prompt-rules/RULE_Named_Arguments_New_Code.md)  
 **Skill:** [`.cursor/skills/named-arguments-new-code/SKILL.md`](../skills/named-arguments-new-code/SKILL.md)
 
 ## Policy (new files)

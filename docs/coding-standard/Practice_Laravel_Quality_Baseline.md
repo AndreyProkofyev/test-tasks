@@ -19,12 +19,12 @@
 - **Queues:** `QUEUE_CONNECTION=rabbitmq` in `.env.example`.
 - **Cache:** `CACHE_STORE=redis` default.
 - **Architecture:** ADR 0007 ports; ADR 0008 exceptions.
-- **Secrets:** none — [`RULE_Security_NoSecrets.md`](../../prompt-rules/RULE_Security_NoSecrets.md).
+- **Secrets:** none — [`RULE_Security_NoSecrets.md`](../prompt-rules/RULE_Security_NoSecrets.md).
 - **PHP:** [`RULE_PHP_Standards.md`](./RULE_PHP_Standards.md).
 
 ## Verify block
 
-After `make verify`, emit artifact per [`RULE_Test_Artifacts.md`](../../prompt-rules/RULE_Test_Artifacts.md).
+After `make verify`, emit artifact per [`RULE_Test_Artifacts.md`](../prompt-rules/RULE_Test_Artifacts.md).
 
 ## Last-updated
 

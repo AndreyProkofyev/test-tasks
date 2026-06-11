@@ -62,7 +62,7 @@ Last updated: 2026-06-10 (ADR Accepted → P2)
 
 | ADR gate | [`docs/roadmap/REVIEW_Architect_CTO_ADR.md`](docs/roadmap/REVIEW_Architect_CTO_ADR.md) |
 
-| Agent / skills | [`prompt-rules/INDEX.md`](prompt-rules/INDEX.md) |
+| Agent / skills | [`docs/prompt-rules/INDEX.md`](docs/prompt-rules/INDEX.md) |
 
 | Coding bar | [`docs/coding-standard/INDEX.md`](docs/coding-standard/INDEX.md) |
 
@@ -96,7 +96,7 @@ Last updated: 2026-06-10 (ADR Accepted → P2)
 
 2. P3+: domain, bulk API, tests per ROADMAP
 
-Старт чата: prompt-rules/AGENT_START.md
+Старт чата: docs/prompt-rules/AGENT_START.md
 
 ```
 

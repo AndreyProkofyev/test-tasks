@@ -12,7 +12,7 @@
 **ID:** `IMPR-NS-02-T1`  
 **Status:** **partial** — [`FAILURE_MODES.md`](../ops/FAILURE_MODES.md) done 2026-06-11
 
-**Goal:** единая ops-зона в репозитории для публичного submit (без `prompt-rules/`).
+**Goal:** единая ops-зона в репозитории для публичного submit (без `docs/prompt-rules/`).
 
 ### Scope
 
@@ -21,7 +21,7 @@
 | [`docs/ops/FAILURE_MODES.md`](../ops/FAILURE_MODES.md) | done | матрица отказов и реакций |
 | [`docs/ops/README.md`](../ops/README.md) | **todo** | индекс ops-доков |
 | [`docs/ops/RUNBOOK.md`](../ops/RUNBOOK.md) | **todo** | day-2: `make up`, migrate, workers, logs (ADR 0006) |
-| Ссылка в корневом `README.md` | **todo** | секция Ops / Troubleshooting |
+| Ссылка в корневом `README.md` | **todo** | секция Ops / Troubleshooting — см. [IMPR-NS-03-T1](./IMPR-NS-03_Submit_README_Tasks.md) (P7) |
 | Ссылка в ADR 0006 | partial | FAILURE_MODES linked |
 
 ### Exit criteria

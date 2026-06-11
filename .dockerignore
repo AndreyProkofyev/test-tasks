@@ -1,0 +1,43 @@
+# --- Not part of Laravel runtime (exclude from image build context) ---
+docs/
+plans/
+AGENTS.md
+AGENT_NEXT_SESSION.md
+README.md
+
+# --- Host-only tooling ---
+.cursor/
+.idea/
+.vscode/
+.zed/
+.fleet/
+*.code-workspace
+.phpactor.json
+
+# --- Docker / infra (defined outside app tree) ---
+docker/
+docker-compose.yml
+.dockerignore
+Makefile
+
+# --- Git ---
+.git/
+.gitattributes
+
+# --- Junk / local ---
+_scaffold/
+Homestead.json
+Homestead.yaml
+
+# --- Dependencies (installed in container or via compose mount) ---
+# vendor/ omitted — entrypoint may composer install into mounted volume
+
+# --- Env secrets (inject via compose env / mounted .env at runtime) ---
+.env
+.env.*
+!.env.example
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+*.log

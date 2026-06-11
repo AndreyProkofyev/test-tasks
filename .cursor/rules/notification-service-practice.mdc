@@ -10,8 +10,8 @@ Load project prompt-rules before scaffold or edits.
 
 ## Protocol
 
-1. [`prompt-rules/INDEX.md`](../prompt-rules/INDEX.md)
-2. [`prompt-rules/CLAUDE.md`](../prompt-rules/CLAUDE.md)
+1. [`docs/prompt-rules/INDEX.md`](../../docs/prompt-rules/INDEX.md)
+2. [`docs/prompt-rules/CLAUDE.md`](../../docs/prompt-rules/CLAUDE.md)
 3. [`plans/PLAN.md`](../plans/PLAN.md)
 4. Parent learning practice: [`../../prompt-rules/INDEX.md`](../../prompt-rules/INDEX.md) — Practice section
 5. Stack: [`.cursor/skills/laravel-stack-practice/SKILL.md`](../skills/laravel-stack-practice/SKILL.md)

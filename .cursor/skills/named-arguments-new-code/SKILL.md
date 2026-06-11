@@ -5,8 +5,8 @@ description: Named arguments in multi-parameter calls in newly created PHP/TS fi
 
 # Named arguments (new code)
 
-**RULE:** [`prompt-rules/RULE_Named_Arguments_New_Code.md`](../../prompt-rules/RULE_Named_Arguments_New_Code.md)  
-**SKILL:** [`prompt-rules/SKILL_Named_Arguments_New_Code.md`](../../prompt-rules/SKILL_Named_Arguments_New_Code.md)
+**RULE:** [`docs/prompt-rules/RULE_Named_Arguments_New_Code.md`](../../../docs/prompt-rules/RULE_Named_Arguments_New_Code.md)  
+**SKILL:** [`docs/prompt-rules/SKILL_Named_Arguments_New_Code.md`](../../../docs/prompt-rules/SKILL_Named_Arguments_New_Code.md)
 
 ## When to apply
 

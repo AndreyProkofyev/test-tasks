@@ -5,7 +5,7 @@ description: PHPUnit integration scenarios for notification service TZ submit ch
 
 # Notification integration tests
 
-**Full skill:** [`../../prompt-rules/SKILL_Notification_Integration_Tests.md`](../../prompt-rules/SKILL_Notification_Integration_Tests.md)
+**Full skill:** [`../../../docs/prompt-rules/SKILL_Notification_Integration_Tests.md`](../../../docs/prompt-rules/SKILL_Notification_Integration_Tests.md)
 
 ## When to use
 

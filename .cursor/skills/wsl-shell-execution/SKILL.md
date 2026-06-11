@@ -5,7 +5,7 @@ description: Run docker compose and PHPUnit in this practice project via WSL bas
 
 # WSL shell execution (notification service)
 
-**Full skill:** [`../../../prompt-rules/SKILL_WSL_Shell_Execution.md`](../../../prompt-rules/SKILL_WSL_Shell_Execution.md)
+**Full skill:** [`../../../docs/prompt-rules/SKILL_WSL_Shell_Execution.md`](../../../docs/prompt-rules/SKILL_WSL_Shell_Execution.md)
 
 ## When to use
 
@@ -14,8 +14,8 @@ description: Run docker compose and PHPUnit in this practice project via WSL bas
 
 ## Canon
 
-- [`../../../prompt-rules/RULE_Command_Policy.md`](../../../prompt-rules/RULE_Command_Policy.md)
-- [`../../../prompt-rules/RULE_Test_Artifacts.md`](../../../prompt-rules/RULE_Test_Artifacts.md)
+- [`../../../docs/prompt-rules/RULE_Command_Policy.md`](../../../docs/prompt-rules/RULE_Command_Policy.md)
+- [`../../../docs/prompt-rules/RULE_Test_Artifacts.md`](../../../docs/prompt-rules/RULE_Test_Artifacts.md)
 
 ## Project root (WSL)
 

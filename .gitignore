@@ -24,8 +24,8 @@
 .phpunit.result.cache
 /.phpunit.cache
 
-# --- Agent local (not for public submit) ---
-/prompt-rules/
+# --- Agent local canon under docs/ (not for public submit) ---
+/docs/prompt-rules/
 
 # --- Scaffold leftover (delete locally if present) ---
 /_scaffold/

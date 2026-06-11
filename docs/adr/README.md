@@ -6,7 +6,7 @@ Architecture decisions for test assignment submit. Read in order for architect r
 
 
 
-**Agent skill:** [`../../prompt-rules/SKILL_ADR_Notification_Service.md`](../../prompt-rules/SKILL_ADR_Notification_Service.md)
+**Agent skill:** [`../prompt-rules/SKILL_ADR_Notification_Service.md`](../prompt-rules/SKILL_ADR_Notification_Service.md)
 
 
 
