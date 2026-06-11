@@ -11,10 +11,10 @@
 |------|--------|
 | ТЗ | [`docs/source/TEST_ASSIGNMENT.md`](../source/TEST_ASSIGNMENT.md) из PDF |
 | ADR | 0001–0004 **Accepted** (2026-06-09) — **ожидает revalidation** по решению оператора |
-| `docs/plans/PLAN.md` | Status **Planning** — scaffold не начат |
+| `plans/PLAN.md` | Status **Planning** — scaffold не начат |
 | Laravel / app code | **Нет** |
 | `docker-compose.yml` | Черновик на диске, **не verified** |
-| `docs/prompt-rules/` | **48** `.md` — локальный канон + [`SYNC_MANIFEST.md`](../prompt-rules/SYNC_MANIFEST.md) (37 verbatim sync) |
+| `prompt-rules/` | **48** `.md` — локальный канон + [`SYNC_MANIFEST.md`](../../prompt-rules/SYNC_MANIFEST.md) (37 verbatim sync) |
 | `LOCAL_CONTEXT.md` | **Нет** (есть только `LOCAL_CONTEXT.example.md`) |
 | Public GitHub repo | **TBD** (код в learning tree) |
 
@@ -32,7 +32,7 @@
 | ADR 0001–0004 | **Пересмотр** (draft → re-Accepted) + пакеты Laravel |
 | Repository | **learning tree only**; GitHub позже |
 | UI | **Нет** — API + OpenAPI/Postman |
-| Logging | `correlation_id` + [`RULE_Logging_Context_Minimum.md`](../prompt-rules/RULE_Logging_Context_Minimum.md) |
+| Logging | `correlation_id` + [`RULE_Logging_Context_Minimum.md`](../../prompt-rules/RULE_Logging_Context_Minimum.md) |
 | OPS/CLI | **Makefile** + compose wrappers, WSL-first |
 | Подход | TDD-first, стенографист (только факты) |
 
@@ -46,11 +46,11 @@
 
 ## Remaining work (ordered)
 
-1. Создать `docs/prompt-rules/LOCAL_CONTEXT.md` из example.
+1. Создать `prompt-rules/LOCAL_CONTEXT.md` из example.
 2. **Итерация ADR roadmap (P0):** draft ADR 0001–0004, новые 0005 (logging), 0006 (ops/Makefile), `docs/dev/TZ_ADR_TRACEABILITY.md`, `docs/dev/PACKAGES_RESEARCH.md` (Packagist verify, TBD до обсуждения).
 3. Обсуждение Laravel-пакетов с оператором (без галлюцинаций).
 4. `docs/roadmap/ROADMAP_Notification_Service.md` + architect/CTO review.
-5. Фазовые `docs/plans/PLAN_P*.md` — после Accepted ADR.
+5. Фазовые `plans/PLAN_P*.md` — после Accepted ADR.
 6. **Только после gate:** P2 Environment (compose, Makefile) → код.
 
 ## Blockers
@@ -65,10 +65,10 @@
 ## Canon entrypoints (next session)
 
 ```text
-Канон: @docs/prompt-rules/AGENT_START.md @docs/prompt-rules/INDEX.md @docs/snapshots/INDEX.md
+Канон: @prompt-rules/AGENT_START.md @prompt-rules/INDEX.md @docs/snapshots/INDEX.md
 ТЗ: @docs/source/TEST_ASSIGNMENT.md
 ADR: @docs/adr/README.md
-План: @docs/plans/PLAN.md
+План: @plans/PLAN.md
 Handoff: @docs/snapshots/2026-06-10_notification-service_context_snapshot.md
 Задача: продолжить ADR roadmap (P0) или execute по решению оператора
 ```
@@ -78,7 +78,7 @@ Handoff: @docs/snapshots/2026-06-10_notification-service_context_snapshot.md
 | File | Change |
 |------|--------|
 | `docs/source/TEST_ASSIGNMENT.md` | created from PDF |
-| `README.md`, `docs/plans/PLAN.md`, `AGENTS.md`, `docs/adr/README.md` | TZ + canon links |
+| `README.md`, `plans/PLAN.md`, `AGENTS.md`, `docs/adr/README.md` | TZ + canon links |
 | `prompt-rules/SYNC_MANIFEST.md` | created |
 | `prompt-rules/INDEX.md` | restructured — local primary |
 | `prompt-rules/*` (37 files) | verbatim sync ai + learning |

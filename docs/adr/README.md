@@ -6,15 +6,15 @@ Architecture decisions for test assignment submit. Read in order for architect r
 
 
 
-**Agent skill:** [`../prompt-rules/SKILL_ADR_Notification_Service.md`](../prompt-rules/SKILL_ADR_Notification_Service.md)
+**Agent skill:** [`../../prompt-rules/SKILL_ADR_Notification_Service.md`](../../prompt-rules/SKILL_ADR_Notification_Service.md)
 
 
 
 ## Status (2026-06-11)
 
-**Architect gate passed.** All ADR **Accepted** (2026-06-10). **Amendments** on [0003](./0003-idempotency-reliability.md) / [0004](./0004-domain-api.md) (2026-06-11).
 
-ADR documents remain the **spec**; **code implementation** status: [`../dev/TZ_ADR_TRACEABILITY.md`](../dev/TZ_ADR_TRACEABILITY.md). Readiness: [`../roadmap/STATUS_Project_Readiness.md`](../roadmap/STATUS_Project_Readiness.md).
+
+**Architect gate passed.** All ADR **Accepted** (2026-06-10). **Amendments** on [0003](./0003-idempotency-reliability.md) / [0004](./0004-domain-api.md) (2026-06-11, IMPR P0/P1). Scores: quality **8/10**, TZ alignment **9/10** — [`STATUS_Project_Readiness.md`](../roadmap/STATUS_Project_Readiness.md).
 
 
 
@@ -98,7 +98,7 @@ Improve (TZ/ADR gaps, by feature): [`../improve/IMPR-2026-06-11_Architect_CTO_TZ
 
 - Improve (TZ/ADR gaps): [`../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Analysis.md`](../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Analysis.md) · index [`../improve/README.md`](../improve/README.md)
 
-- Plan: [`../plans/PLAN.md`](../plans/PLAN.md)
+- Plan: [`../../plans/PLAN.md`](../../plans/PLAN.md)
 
 
 

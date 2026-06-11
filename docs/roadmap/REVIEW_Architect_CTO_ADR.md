@@ -113,7 +113,7 @@ Scope: pre-execution consistency review only; no code/scaffold changes.
 ### Required fixes (if any)
 
 ```text
-(none — B3 optional: docs/plans/PLAN_P2..P7.md stubs; not blocking P2)
+(none — B3 optional: plans/PLAN_P2..P7.md stubs; not blocking P2)
 ```
 
 ### Reviewer comments
@@ -130,7 +130,7 @@ N6/O4 runtime verification deferred to P2 (`make up`, Makefile).
 
 1. [x] Update each ADR header: `Status: **Accepted**` + acceptance date 2026-06-10.
 2. [x] Update [`../adr/README.md`](../adr/README.md) status column.
-3. [x] Update [`../plans/PLAN.md`](../plans/PLAN.md): `Status: **Ready for scaffold**`.
+3. [x] Update [`../../plans/PLAN.md`](../../plans/PLAN.md): `Status: **Ready for scaffold**`.
 4. [ ] Begin **P2** per [`ROADMAP_Notification_Service.md`](./ROADMAP_Notification_Service.md).
 
 ---

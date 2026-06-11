@@ -6,7 +6,7 @@
 
 **Sources:** [ADR 0002](../adr/0002-queue-priority.md) · [0003](../adr/0003-idempotency-reliability.md) (incl. Amendments) · [0004](../adr/0004-domain-api.md) · [0008](../adr/0008-exception-handling.md) · [IMPR-NS-01](../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Analysis.md)
 
-**Companion:** [RUNBOOK.md](./RUNBOOK.md) · [RUNBOOK_TROUBLESHOOTING.md](./RUNBOOK_TROUBLESHOOTING.md)
+**Companion (planned P2):** [RUNBOOK.md](./RUNBOOK.md) — day-2 ops commands.
 
 ---
 
@@ -231,7 +231,7 @@ Required log context: `request_uuid`, `subscriber_id`, `notification_id`, `chann
 
 | Item | Target |
 |------|--------|
-| `GET /health` (alias liveness) | optional — use `/up` |
+| `GET /health`, `GET /ready` | ADR 0006 / P2–P6 |
 | Failure-path sequence in ADR 0005 | Link here |
 | Reconciliation job for old `queued` | ADR 0003 A1 |
 | Transactional outbox table | ADR 0003 A1 |

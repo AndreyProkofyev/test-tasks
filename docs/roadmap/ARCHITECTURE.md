@@ -3,7 +3,7 @@
 Mermaid diagrams for architect review. **Status:** aligns with **Accepted** ADR 0001–0008 (gate 2026-06-10).
 
 **Sources:** [`../source/TEST_ASSIGNMENT.md`](../source/TEST_ASSIGNMENT.md), [`../adr/README.md`](../adr/README.md)  
-**Mermaid canon:** [`../prompt-rules/RULE_Mermaid_GitLab_Docs.md`](../prompt-rules/RULE_Mermaid_GitLab_Docs.md)
+**Mermaid canon:** [`../../prompt-rules/RULE_Mermaid_GitLab_Docs.md`](../../prompt-rules/RULE_Mermaid_GitLab_Docs.md)
 
 ---
 
@@ -59,265 +59,64 @@ flowchart LR
     client["Вызывающий сервис"]
   end
 
-  subgraph api["HTTP adapters"]
+  subgraph api["HTTP API Laravel"]
     bulk["POST /api/notifications/bulk"]
     hist["GET /api/subscribers/id/notifications"]
     uuidMw["RequestUuidMiddleware"]
   end
 
-  subgraph application["Application handlers"]
-    bulkH["BulkSendHandler"]
-    listH["GetSubscriberNotificationsHandler"]
-    sendH["SendNotificationHandler"]
-    failH["NotificationFailedHandler"]
+  subgraph application["Application layer"]
+    router["PriorityRouter use case"]
+    idem["IdempotencyService port"]
+    bulkUC["BulkSendNotifications"]
+    listUC["ListSubscriberNotifications"]
+    sendUC["ProcessNotificationSend"]
   end
 
-  subgraph domain["Domain ports"]
-    ports["Gateway Repo Idempotency Queue UnitOfWork Logger"]
+  subgraph domain["Domain layer pure PHP"]
+    enums["Enums FSM"]
+    ports["Port interfaces"]
   end
 
-  subgraph infra["Infrastructure adapters"]
-    pg[("PostgreSQL Eloquent")]
-    redis[("Redis idempotency")]
-    rmq[("LaravelNotificationQueue")]
-    sms["RecordingSmsGateway"]
-    email["RecordingEmailGateway"]
+  subgraph data["Data and messaging"]
+    pg[("PostgreSQL")]
+    redis[("Redis dedup")]
+    rmq[("RabbitMQ")]
   end
 
-  subgraph jobs["Job adapters"]
-    sendJob["SendNotificationJob"]
-    simJob["SimulateDeliveryJob"]
+  subgraph gateways["Mock gateways"]
+    sms["SmsGateway mock"]
+    email["EmailGateway mock"]
   end
 
   client -->|"Idempotency-Key"| bulk
   client --> hist
-  bulk --> uuidMw --> bulkH
-  hist --> listH
-  bulkH --> ports
-  listH --> ports
-  ports --> pg
-  ports --> redis
-  ports --> rmq
-  rmq --> sendJob --> sendH
-  sendH --> sms
-  sendH --> email
-  sendH --> pg
-  sendJob -->|"max tries"| failH
-  sendH --> simJob
-
-  style domain fill:#2d6a4f,color:#fff
-  style ports fill:#2d6a4f,color:#fff
-  style bulkH fill:#40916c,color:#fff
-  style listH fill:#40916c,color:#fff
-  style sendH fill:#40916c,color:#fff
-  style failH fill:#40916c,color:#fff
-  style pg fill:#2d6a4f,color:#fff
-  style redis fill:#2d6a4f,color:#fff
-  style sms fill:#2d6a4f,color:#fff
-  style email fill:#2d6a4f,color:#fff
-  style bulk fill:#52b788,color:#000
-  style hist fill:#52b788,color:#000
-  style uuidMw fill:#52b788,color:#000
-  style rmq fill:#52b788,color:#000
-  style sendJob fill:#52b788,color:#000
-  style simJob fill:#52b788,color:#000
-  style client fill:#e9c46a,color:#000
-  style api fill:#40916c,color:#fff
-  style application fill:#40916c,color:#fff
-  style infra fill:#2d6a4f,color:#fff
-  style jobs fill:#52b788,color:#000
+  bulk --> uuidMw
+  uuidMw --> bulkUC
+  bulkUC --> idem
+  bulkUC --> router
+  bulkUC --> enums
+  bulkUC --> ports
+  listUC --> ports
+  idem --> redis
+  idem --> pg
+  router --> rmq
+  rmq --> sendUC
+  sendUC --> sms
+  sendUC --> email
+  sendUC --> pg
+  sendUC --> ports
+  hist --> listUC
+  listUC --> pg
 ```
 
-**Layers (ADR 0007):** Application without `Illuminate\*` facades; Infrastructure implements ports (`LaravelUnitOfWork`, `LaravelNotificationQueue`, `LaravelNotificationLogger`); Http/Jobs delegate to Application handlers.
+**Layers (ADR 0007):** Domain + Application without `Illuminate\*`; Infrastructure implements ports; Http/Jobs are thin adapters.
 
 **ADR mapping:** architecture [`0007`](../adr/0007-hexagonal-architecture.md), exceptions [`0008`](../adr/0008-exception-handling.md), API [`0004`](../adr/0004-domain-api.md), queues [`0002`](../adr/0002-queue-priority.md), idempotency [`0003`](../adr/0003-idempotency-reliability.md), logging [`0005`](../adr/0005-observability-logging.md).
 
 ---
 
-## 3. Class diagram (hexagonal, ADR 0007)
-
-Ports, handlers, and adapters as in `app/` (MVP). Post-MVP ports `CacheStore`, `HttpClient`, `Clock` — see ADR 0007, not shown.
-
-```mermaid
-classDiagram
-  direction TB
-
-  class BulkNotificationController {
-    +store()
-  }
-  class SubscriberNotificationsController {
-    +index()
-  }
-  class SendNotificationJob {
-    +handle()
-    +failed()
-  }
-  class SimulateDeliveryJob {
-    +handle()
-  }
-
-  class BulkSendHandler {
-    <<readonly>>
-    +handle()
-  }
-  class SendNotificationHandler {
-    <<readonly>>
-    +handle()
-  }
-  class GetSubscriberNotificationsHandler {
-    <<readonly>>
-    +handle()
-  }
-  class NotificationFailedHandler {
-    <<readonly>>
-    +handle()
-  }
-  class SimulateDeliveryHandler {
-    <<readonly>>
-    +handle()
-  }
-
-  class BulkSendCommand {
-    <<dto>>
-  }
-  class BulkSendResult {
-    <<dto>>
-  }
-
-  class IdempotencyStore {
-    <<interface>>
-  }
-  class NotificationRepository {
-    <<interface>>
-  }
-  class SubscriberRepository {
-    <<interface>>
-  }
-  class NotificationQueue {
-    <<interface>>
-  }
-  class UnitOfWork {
-    <<interface>>
-  }
-  class SmsGateway {
-    <<interface>>
-  }
-  class EmailGateway {
-    <<interface>>
-  }
-  class NotificationLogger {
-    <<interface>>
-  }
-  class ErrorReporter {
-    <<interface>>
-  }
-
-  class RedisIdempotencyStore
-  class InMemoryIdempotencyStore
-  class EloquentNotificationRepository
-  class EloquentSubscriberRepository
-  class LaravelNotificationQueue
-  class LaravelUnitOfWork
-  class RecordingSmsGateway
-  class RecordingEmailGateway
-  class LaravelNotificationLogger
-  class NoopErrorReporter
-
-  class NotificationStatus {
-    <<enumeration>>
-  }
-  class NotificationStatusTransition
-  class Channel {
-    <<enumeration>>
-  }
-  class Priority {
-    <<enumeration>>
-  }
-
-  BulkNotificationController --> BulkSendHandler : uses
-  BulkSendHandler --> BulkSendCommand : in
-  BulkSendHandler --> BulkSendResult : out
-  SubscriberNotificationsController --> GetSubscriberNotificationsHandler : uses
-  SendNotificationJob --> SendNotificationHandler : uses
-  SendNotificationJob --> NotificationFailedHandler : failed
-  SendNotificationJob --> ErrorReporter : reports
-  SimulateDeliveryJob --> SimulateDeliveryHandler : uses
-
-  BulkSendHandler --> IdempotencyStore
-  BulkSendHandler --> NotificationRepository
-  BulkSendHandler --> SubscriberRepository
-  BulkSendHandler --> UnitOfWork
-  BulkSendHandler --> NotificationQueue
-
-  SendNotificationHandler --> NotificationRepository
-  SendNotificationHandler --> SmsGateway
-  SendNotificationHandler --> EmailGateway
-  SendNotificationHandler --> NotificationQueue
-  SendNotificationHandler --> NotificationLogger
-
-  GetSubscriberNotificationsHandler --> NotificationRepository
-  GetSubscriberNotificationsHandler --> SubscriberRepository
-
-  NotificationFailedHandler --> NotificationRepository
-  SimulateDeliveryHandler --> NotificationRepository
-
-  NotificationStatusTransition --> NotificationStatus : guards
-
-  IdempotencyStore <|.. RedisIdempotencyStore
-  IdempotencyStore <|.. InMemoryIdempotencyStore
-  NotificationRepository <|.. EloquentNotificationRepository
-  SubscriberRepository <|.. EloquentSubscriberRepository
-  NotificationQueue <|.. LaravelNotificationQueue
-  UnitOfWork <|.. LaravelUnitOfWork
-  SmsGateway <|.. RecordingSmsGateway
-  EmailGateway <|.. RecordingEmailGateway
-  NotificationLogger <|.. LaravelNotificationLogger
-  ErrorReporter <|.. NoopErrorReporter
-
-  classDef adapter fill:#52b788,color:#000
-  classDef application fill:#40916c,color:#fff
-  classDef domain fill:#2d6a4f,color:#fff
-  classDef port fill:#2d6a4f,color:#fff
-
-  class BulkNotificationController adapter
-  class SubscriberNotificationsController adapter
-  class SendNotificationJob adapter
-  class SimulateDeliveryJob adapter
-
-  class BulkSendHandler application
-  class SendNotificationHandler application
-  class GetSubscriberNotificationsHandler application
-  class NotificationFailedHandler application
-  class SimulateDeliveryHandler application
-
-  class IdempotencyStore port
-  class NotificationRepository port
-  class SubscriberRepository port
-  class NotificationQueue port
-  class UnitOfWork port
-  class SmsGateway port
-  class EmailGateway port
-  class NotificationLogger port
-  class ErrorReporter port
-
-  class NotificationStatus domain
-  class NotificationStatusTransition domain
-  class Channel domain
-  class Priority domain
-```
-
-| Layer | Classes in diagram |
-|-------|-------------------|
-| **Adapters** (`Http`, `Jobs`) | Controllers, `SendNotificationJob`, `SimulateDeliveryJob` |
-| **Application** | `*Handler`, DTOs `BulkSendCommand` / `BulkSendResult` |
-| **Domain** | Enums, `NotificationStatusTransition`, port interfaces, exceptions (see ADR 0008) |
-| **Infrastructure** | `Redis*`, `Eloquent*`, `Laravel*`, `Recording*` gateways, `NoopErrorReporter` |
-
-`InMemoryIdempotencyStore` — test driver (`IDEMPOTENCY_DRIVER=memory`). `SendNotificationJob::failed()` resolves `NotificationFailedHandler` via container (Laravel does not DI the second argument).
-
----
-
-## 4. Bulk send flow (sequence)
+## 3. Bulk send flow (sequence)
 
 ```mermaid
 sequenceDiagram
@@ -346,7 +145,7 @@ sequenceDiagram
 
 ---
 
-## 5. Notification status FSM (ADR 0004)
+## 4. Notification status FSM (ADR 0004)
 
 ```mermaid
 stateDiagram-v2
@@ -368,7 +167,7 @@ stateDiagram-v2
 
 ---
 
-## 6. Priority lanes (ADR 0002)
+## 5. Priority lanes (ADR 0002)
 
 ```mermaid
 flowchart LR
@@ -386,4 +185,4 @@ Transactional lane must not wait behind marketing backlog (TZ: «вне очер
 
 ---
 
-**Last-updated:** 2026-06-10 — §3 class diagram (ADR 0007)
+**Last-updated:** 2026-06-10

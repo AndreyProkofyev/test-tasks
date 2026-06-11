@@ -9,7 +9,7 @@ Decision ID: **D-observability**
 
 TZ requires debuggable async chain (queue → DB → gateway). Operator decisions (2026-06-10): structured logging with **`request_uuid`**, optional **Sentry**, no OpenTelemetry in MVP.
 
-Project rule: [`../prompt-rules/RULE_Logging_Context_Minimum.md`](../prompt-rules/RULE_Logging_Context_Minimum.md).
+Project rule: [`../../prompt-rules/RULE_Logging_Context_Minimum.md`](../../prompt-rules/RULE_Logging_Context_Minimum.md).
 
 ## Decision drivers
 

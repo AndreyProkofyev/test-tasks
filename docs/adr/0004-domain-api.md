@@ -85,13 +85,13 @@ sequenceDiagram
 
 - (+) Direct traceability to TZ endpoints and statuses.
 - (+) Integration tests can assert full chain (see skill).
-- (–) `channel_address` is PII — never log full value ([`RULE_Security_NoSecrets`](../prompt-rules/RULE_Security_NoSecrets.md)).
+- (–) `channel_address` is PII — never log full value ([`RULE_Security_NoSecrets`](../../../prompt-rules/RULE_Security_NoSecrets.md)).
 
 ## Risks & mitigations
 
 | Risk | Mitigation |
 |------|------------|
-| PII in logs | Log ids and status only — [`../prompt-rules/RULE_Security_NoSecrets.md`](../prompt-rules/RULE_Security_NoSecrets.md) |
+| PII in logs | Log ids and status only — [`../../../prompt-rules/RULE_Security_NoSecrets.md`](../../../prompt-rules/RULE_Security_NoSecrets.md) |
 | OpenAPI drift | Generate from routes or maintain alongside scaffold |
 
 ## Links

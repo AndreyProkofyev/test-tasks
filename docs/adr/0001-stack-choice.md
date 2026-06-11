@@ -48,7 +48,7 @@ See [`../dev/PACKAGES_RESEARCH.md`](../dev/PACKAGES_RESEARCH.md).
 ### Infrastructure note
 
 - [`docker-compose.yml`](../../docker-compose.yml) aligned with ADR (B1/B2 closed); runtime verify in P2.
-- Services: `notification_service_app`, `notification_service_nginx`, `notification_service_postgres`, `notification_service_redis`, `notification_service_rabbitmq`, `notification_service_worker_transactional`, `notification_service_worker_marketing` (project `notification_service`).
+- Services: `app`, `nginx`, `postgres`, `redis`, `rabbitmq`, `worker-transactional`, `worker-marketing`.
 - PHP image: [`docker/php/Dockerfile`](../../docker/php/Dockerfile) — **8.4**.
 
 ## Alternatives considered

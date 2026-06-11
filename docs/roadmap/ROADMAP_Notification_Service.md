@@ -12,7 +12,7 @@
 ## Principles
 
 - **ADR before code** — application scaffold only after architect gate → ADR **Accepted**.
-- **TDD-first** — integration scenarios from [`../prompt-rules/SKILL_Notification_Integration_Tests.md`](../prompt-rules/SKILL_Notification_Integration_Tests.md).
+- **TDD-first** — integration scenarios from [`../../prompt-rules/SKILL_Notification_Integration_Tests.md`](../../prompt-rules/SKILL_Notification_Integration_Tests.md).
 - **WSL-first** — docker compose via Makefile ([`../adr/0006-ops-makefile.md`](../adr/0006-ops-makefile.md)).
 - **Pragmatic Hexagonal** — [`../adr/0007-hexagonal-architecture.md`](../adr/0007-hexagonal-architecture.md).
 
@@ -32,14 +32,14 @@ flowchart LR
 
 | Phase | Name | Primary deliverable | Plan file |
 |-------|------|---------------------|-----------|
-| **P0** | ADR & traceability | Draft ADR 0001–0008, packages locked | [`../plans/PLAN.md`](../plans/PLAN.md) |
+| **P0** | ADR & traceability | Draft ADR 0001–0008, packages locked | [`../../plans/PLAN.md`](../../plans/PLAN.md) |
 | **P1** | Docs sync & gate | Sync chat decisions; REVIEW checklist | this file + REVIEW |
-| **P2** | Environment | `make up`, L12 + PHP 8.4, Makefile | `../plans/PLAN_P2_Environment.md` (planned) |
-| **P3** | Domain & DB | Migrations, Domain ports, hex layout | `../plans/PLAN_P3_Domain.md` (planned) |
-| **P4** | Bulk & queue | POST bulk, idempotency, RMQ workers | `../plans/PLAN_P4_BulkQueue.md` (planned) |
-| **P5** | History & delivery | GET history, mock gateways, FSM sim | `../plans/PLAN_P5_HistoryDelivery.md` (planned) |
-| **P6** | Tests & quality | TZ + E/R scenarios, `make verify` | `../plans/PLAN_P6_TestsQuality.md` (planned) |
-| **P7** | Submit | README, Swagger, Postman, public repo | `../plans/PLAN_P7_Submit.md` (planned) |
+| **P2** | Environment | `make up`, L12 + PHP 8.4, Makefile | `plans/PLAN_P2_Environment.md` (planned) |
+| **P3** | Domain & DB | Migrations, Domain ports, hex layout | `plans/PLAN_P3_Domain.md` (planned) |
+| **P4** | Bulk & queue | POST bulk, idempotency, RMQ workers | `plans/PLAN_P4_BulkQueue.md` (planned) |
+| **P5** | History & delivery | GET history, mock gateways, FSM sim | `plans/PLAN_P5_HistoryDelivery.md` (planned) |
+| **P6** | Tests & quality | TZ + E/R scenarios, `make verify` | `plans/PLAN_P6_TestsQuality.md` (planned) |
+| **P7** | Submit | README, Swagger, Postman, public repo | `plans/PLAN_P7_Submit.md` (planned) |
 
 ---
 
@@ -74,13 +74,13 @@ flowchart LR
 
 - Pass 1 + **Pass 2** sync (ADR, RULE, handoff README/AGENT_NEXT_SESSION/skill, ADR 0008 test tiers)
 - This roadmap + [`REVIEW_Architect_CTO_ADR.md`](./REVIEW_Architect_CTO_ADR.md)
-- Phase plan stubs `../plans/PLAN_P2..P7.md`
+- Phase plan stubs `plans/PLAN_P2..P7.md`
 
 **Exit criteria:**
 
 - [x] All ADR reflect chat decisions (Pass 1 sync)
 - [x] REVIEW checklist complete → **Accepted** (2026-06-10)
-- [x] `../plans/PLAN.md` links roadmap
+- [x] `plans/PLAN.md` links roadmap
 
 **Status:** **done** (gate Accepted; IMPR P0/P1 → ADR Amendments).
 
@@ -111,7 +111,7 @@ flowchart LR
 - [ ] `make migrate` — empty schema or welcome migration
 - [ ] `make pint` passes on skeleton
 - [ ] Sentry no-op without DSN
-- [ ] README «quick start» черновик (финал — P7 [IMPR-NS-03-T1](../improve/IMPR-NS-03_Submit_README_Tasks.md))
+- [ ] README «quick start» section
 
 **Out of scope:** business API, domain migrations.
 
@@ -223,7 +223,7 @@ flowchart LR
 
 **Scope:**
 
-- README: `docker-compose up`, Makefile, env vars — [IMPR-NS-03](../improve/IMPR-NS-03_Submit_README_Tasks.md); Sentry, `queue:failed` в ops
+- README: `docker-compose up`, Makefile, env vars, enable Sentry, `queue:failed`
 - Swagger + [`../api/postman/`](../api/postman/) collection (create dir)
 - Public GitHub/GitLab remote (operator TBD)
 - Final architect self-review against REVIEW checklist
@@ -282,14 +282,13 @@ Detail and priorities: [`../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Ana
 | Public repo URL | P7 operator |
 | Rate limiting | out of MVP |
 | **Ops:** `docs/ops/` structure (README, RUNBOOK) | P2 · [IMPR-NS-02-T1](../improve/IMPR-NS-02_Ops_Runbook_Tasks.md) |
-| **Submit README** (clone → `make up`, API links) | P7 · [IMPR-NS-03](../improve/IMPR-NS-03_Submit_README_Tasks.md) |
 | **Troubleshooting runbook** | P2/P6 · [IMPR-NS-02-T2](../improve/IMPR-NS-02_Ops_Runbook_Tasks.md) |
 
 ---
 
 ## Related
 
-- Master plan: [`../plans/PLAN.md`](../plans/PLAN.md)
+- Master plan: [`../../plans/PLAN.md`](../../plans/PLAN.md)
 - Traceability: [`../dev/TZ_ADR_TRACEABILITY.md`](../dev/TZ_ADR_TRACEABILITY.md)
 - Improve backlog: [`../improve/README.md`](../improve/README.md) · [IMPR-NS-01 TZ/ADR gap analysis](../improve/IMPR-2026-06-11_Architect_CTO_TZ_ADR_Gap_Analysis.md)
 - Readiness: [`STATUS_Project_Readiness.md`](./STATUS_Project_Readiness.md)

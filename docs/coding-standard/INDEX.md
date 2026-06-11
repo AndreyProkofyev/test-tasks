@@ -1,6 +1,6 @@
 # Coding standard — practice Laravel (Notification Service)
 
-**Agent load trigger:** [`../prompt-rules/INDEX.md`](../prompt-rules/INDEX.md) — scaffold / pre-submit.
+**Agent load trigger:** [`../../prompt-rules/INDEX.md`](../../prompt-rules/INDEX.md) — scaffold / pre-submit.
 
 ## Documents
 

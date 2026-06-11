@@ -34,27 +34,13 @@ Related: [`0004-domain-api.md`](./0004-domain-api.md), [`0008-exception-handling
 | `HttpClient` (PSR-18) | Symfony/Laravel | Mock |
 | `Clock` | System | Frozen (tests) |
 | `ErrorReporter` | Sentry / noop | Log-only |
-| `UnitOfWork` | Laravel `DB` transaction | — |
-| `NotificationLogger` | Laravel `Log` | noop (tests) |
-
-**Code (2026-06-11):** `NotificationQueue`, `UnitOfWork`, `NotificationLogger`, `ErrorReporter` wired in `NotificationServiceProvider`. **Deferred:** `CacheStore`, `HttpClient`, `Clock` (post-MVP / real gateways).
-
-### Test doubles (integration tests)
-
-| Port | Test override | Where |
-|------|---------------|-------|
-| `IdempotencyStore` | `memory` driver | `NotificationTestCase` → `config idempotency.driver` |
-| `NotificationQueue` | `sync` queue | `NotificationTestCase` → `config queue.default` |
-| `SmsGateway` / `EmailGateway` | `Recording*` | DI singleton, reset in `setUp` |
-| `UnitOfWork` | real (sqlite) | `RefreshDatabase` |
-| `ErrorReporter` | noop (empty DSN) | compose / `.env.example` |
 
 ### Dependency rules
 
 1. **Forbidden** in Domain/Application: `Illuminate\*`, Eloquent, facades, `Sentry\*`.
 2. Jobs delegate to Application handlers only.
 3. `declare(strict_types=1)` on all new PHP files.
-4. Named arguments for 2+ params — [`RULE_Named_Arguments_New_Code.md`](../prompt-rules/RULE_Named_Arguments_New_Code.md).
+4. Named arguments for 2+ params — [`RULE_Named_Arguments_New_Code.md`](../../prompt-rules/RULE_Named_Arguments_New_Code.md).
 
 ### Design patterns — agent process
 

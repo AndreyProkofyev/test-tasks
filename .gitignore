@@ -25,9 +25,10 @@
 /.phpunit.cache
 
 # --- Agent local (not for public submit) ---
-/docs/prompt-rules/
-/AGENT_NEXT_SESSION.md
-/inspections/
+/prompt-rules/
+
+# --- Scaffold leftover (delete locally if present) ---
+/_scaffold/
 
 # --- IDE / OS ---
 /.fleet
